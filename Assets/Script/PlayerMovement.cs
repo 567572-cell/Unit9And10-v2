@@ -10,24 +10,33 @@ public class PlayerMovement : MonoBehaviour
     public float rotationSpeed;
     private float movementX;
     private float movementY;
-    Animation anim;
+    public Animation anim;
+    public string jumpTrigger = "Jump";
+    public string slideTrigger = "Roll";
+    public string dieTrigger = "Die";
+    public string groundedBool = "Grounded";
     Rigidbody rb;
     int pos = 3;
+
 
     public Transform leftPos;
     public Transform rightPos;
     public Transform middlePos;
 
     InputAction moveAction;
+    InputAction jumpAction;
+    
     public GameObject groundPrefab;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        
 
         //initialise the actions
         moveAction = InputSystem.actions.FindAction("Move");
+        jumpAction = InputSystem.actions.FindAction("Jump");
 
 
     }
@@ -39,18 +48,14 @@ public class PlayerMovement : MonoBehaviour
         movementY = movementVector.y;
     }
 
-    // Update is called once per frame
-    void FixedUpdate()
-    {
-        //Vector3 movement = new Vector3(movementX, 0.0f, movementY);
-        //rb.AddForce(movement * movementSpeed);
-    }
+   
 
     private void Update()
     {
         Move();
         print("move=" + moveAction.ReadValue<Vector2>());
-
+        jump();
+        print("jump=" + jumpAction.ReadValue<Vector2>());
     }
 
     private void Move()
@@ -85,7 +90,7 @@ public class PlayerMovement : MonoBehaviour
         {
             rb.transform.position = new Vector3(middlePos.position.x, transform.position.y, transform.position.z);
         }
-        if (pos == 2)
+        if (pos == 2)                            
         {
             rb.transform.position = new Vector3(leftPos.position.x, transform.position.y, transform.position.z);
         }
@@ -110,4 +115,18 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    void jump()
+    {
+        if (jumpAction.IsPressed())
+        {
+
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, 10, rb.linearVelocity.z);
+        }
+
+
+        //  if (Keyboard.current..wasPressedThisFrame)
+
+        
+        
+    }   
 }

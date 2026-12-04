@@ -1,14 +1,13 @@
 using UnityEngine;
 
-// Keeps making new ground tiles in front of the player so the run never ends.
-// Put this on an empty object called "TileSpawner".
+
 public class TileSpawner : MonoBehaviour
 {
-    public GameObject[] tilePrefabs;  // drag your tile prefabs in here (one or more)
-    public Transform player;          // drag the Player here
-    public float tileLength = 30f;    // how long one tile is
-    public int tilesInFront = 5;      // how many tiles to keep ahead of the player
-    public int tilesBehind = 1;       // how many tiles to put behind the player at the start
+    public GameObject[] tilePrefabs;  
+    public Transform player;          
+    public float tileLength = 30f;   
+    public int tilesInFront = 5;      
+    public int tilesBehind = 1;       
 
     float nextTileZ;
 
@@ -24,7 +23,7 @@ public class TileSpawner : MonoBehaviour
 
     void Update()
     {
-        // When the player gets close to the last tile, add another one
+        
         if (player.position.z > nextTileZ - tileLength * tilesInFront)
         {
             SpawnTile();
